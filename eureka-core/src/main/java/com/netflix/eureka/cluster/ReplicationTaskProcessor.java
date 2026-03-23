@@ -195,9 +195,9 @@ class ReplicationTaskProcessor implements TaskProcessor<ReplicationTask> {
             if (IOException.class.isInstance(e)) {
             	String message = e.getMessage().toLowerCase();
             	Matcher matcher = READ_TIME_OUT_PATTERN.matcher(message);
-            	if(matcher.find()) {
+        	
             		return true;
-            	}
+        	
             }
             e = e.getCause();
         } while (e != null);
