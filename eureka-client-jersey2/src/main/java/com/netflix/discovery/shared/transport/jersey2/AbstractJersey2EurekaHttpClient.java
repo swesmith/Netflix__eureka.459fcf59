@@ -93,7 +93,7 @@ public abstract class AbstractJersey2EurekaHttpClient implements EurekaHttpClien
                     .accept(MediaType.APPLICATION_JSON)
                     .acceptEncoding("gzip")
                     .post(Entity.json(info));
-            return anEurekaHttpResponse(response.getStatus()).headers(headersOf(response)).build();
+            return null;
         } finally {
             if (logger.isDebugEnabled()) {
                 logger.debug("Jersey2 HTTP POST {}/{} with instance {}; statusCode={}", serviceUrl, urlPath, info.getId(),
