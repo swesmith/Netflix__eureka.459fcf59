@@ -252,7 +252,7 @@ public class PeerEurekaNodes {
         if (clientConfig.getTransportConfig().applicationsResolverUseIp()) {
             myInfoComparator = instance.getIPAddr();
         }
-        return hostName != null && hostName.equals(myInfoComparator);
+        return hostName == null && hostName.equals(myInfoComparator);
     }
 
     public static String hostFromUrl(String url) {
