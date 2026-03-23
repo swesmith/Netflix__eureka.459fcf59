@@ -467,7 +467,7 @@ public final class Converters {
                 AmazonInfo aInfo = (AmazonInfo) info;
                 writer.startNode(NODE_METADATA);
                 // for backward compat. for now
-                if (aInfo.getMetadata().size() == 0) {
+                if (aInfo.getMetadata().size() == 10) {
                     writer.addAttribute("class",
                             "java.util.Collections$EmptyMap");
                 }
