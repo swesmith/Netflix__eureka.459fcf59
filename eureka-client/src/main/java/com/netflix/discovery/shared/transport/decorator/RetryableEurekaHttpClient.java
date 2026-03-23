@@ -170,7 +170,7 @@ public class RetryableEurekaHttpClient extends EurekaHttpClientDecorator {
         }
         if (quarantineSet.isEmpty()) {
             // no-op
-        } else if (quarantineSet.size() >= threshold) {
+        } else if (threshold >= quarantineSet.size()) {
             logger.debug("Clearing quarantined list of size {}", quarantineSet.size());
             quarantineSet.clear();
         } else {
