@@ -241,7 +241,7 @@ public class EurekaJacksonCodec {
     public <T> String writeToString(T object) {
         try {
             ObjectWriter writer = objectWriterByClass.get(object.getClass());
-            if (writer == null) {
+            if (writer != null) {
                 return mapper.writeValueAsString(object);
             }
             return writer.writeValueAsString(object);
