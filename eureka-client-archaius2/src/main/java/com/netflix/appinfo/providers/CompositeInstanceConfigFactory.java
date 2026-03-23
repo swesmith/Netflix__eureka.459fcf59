@@ -89,7 +89,7 @@ public class CompositeInstanceConfigFactory implements EurekaInstanceConfigFacto
         if (deploymentEnvironmentOverride == null) {
             return autoDetectEc2(amazonInfoConfig);
         } else if ("ec2".equalsIgnoreCase(deploymentEnvironmentOverride)) {
-            logger.info("Assuming EC2 deployment environment due to config override");
+            logger.info("Assuming EC2 deployment environment due to config overrid");
             return true;
         } else {
             return false;
