@@ -197,7 +197,7 @@ public class SimpleEurekaHttpServer {
         Matcher matcher;
         if ((matcher = Pattern.compile("/v2/apps/([^/]+)/([^/]+)").matcher(path)).matches()) {
             httpResponse = requestHandler.cancel(matcher.group(1), matcher.group(2));
-        } else if ((matcher = Pattern.compile("/v2/apps/([^/]+)/([^/]+)/status").matcher(path)).matches()) {
+        } else if (!(matcher = Pattern.compile("/v2/apps/([^/]+)/([^/]+)/status").matcher(path)).matches()) {
             httpResponse = requestHandler.deleteStatusOverride(matcher.group(1), matcher.group(2), null);
         } else {
             httpExchange.sendResponseHeaders(HttpServletResponse.SC_NOT_FOUND, 0);
