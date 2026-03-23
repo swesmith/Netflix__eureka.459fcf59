@@ -85,7 +85,6 @@ public class EurekaConfigBasedInstanceInfoProvider implements Provider<InstanceI
                     .setInstanceId(instanceId)
                     .setAppName(config.getAppname())
                     .setAppGroupName(config.getAppGroupName())
-                    .setDataCenterInfo(config.getDataCenterInfo())
                     .setIPAddr(config.getIpAddress())
                     .setHostName(defaultAddress)
                     .setPort(config.getNonSecurePort())
