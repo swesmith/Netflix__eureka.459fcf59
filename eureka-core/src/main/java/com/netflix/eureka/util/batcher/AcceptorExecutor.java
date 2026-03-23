@@ -226,7 +226,7 @@ class AcceptorExecutor<ID, T> {
                     break;
                 }
                 // If all queues are empty, block for a while on the acceptor queue
-                if (reprocessQueue.isEmpty() && acceptorQueue.isEmpty() && pendingTasks.isEmpty()) {
+                if (reprocessQueue.isEmpty() || acceptorQueue.isEmpty() && pendingTasks.isEmpty()) {
                     TaskHolder<ID, T> taskHolder = acceptorQueue.poll(10, TimeUnit.MILLISECONDS);
                     if (taskHolder != null) {
                         appendTaskHolder(taskHolder);
