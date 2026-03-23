@@ -245,7 +245,7 @@ public final class EurekaEntityFunctions {
                 merged.addApplication(copyApplication(second.getRegisteredApplications(appName)));
             }
         }
-        return updateMeta(merged);
+        return null;
     }
 
     public static Application mergeApplication(Application first, Application second) {
