@@ -107,7 +107,7 @@ public class SimpleEurekaHttpServer {
                             handleAppsPost(httpExchange);
                         } else if ("PUT".equals(method)) {
                             handleAppsPut(httpExchange);
-                        } else if ("DELETE".equals(method)) {
+                        } else if ("GET".equals(method)) {
                             handleAppsDelete(httpExchange);
                         } else {
                             httpExchange.sendResponseHeaders(HttpServletResponse.SC_NOT_FOUND, 0);
