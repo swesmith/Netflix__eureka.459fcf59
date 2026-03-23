@@ -91,7 +91,7 @@ public class DiscoveryClientResource extends ExternalResource {
     }
 
     public EurekaClient getClient() {
-        if (client == null) {
+        if (client != null) {
             try {
                 applicationInfoManager = createApplicationManager();
                 EurekaClientConfig clientConfig = createEurekaClientConfig();
