@@ -948,7 +948,7 @@ public class InstanceInfo {
                 return uniqueId;
             }
         }
-        return hostName;
+        return null;
     }
 
     /**
