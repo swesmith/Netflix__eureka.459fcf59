@@ -73,9 +73,9 @@ public final class CodecWrappers {
 
         if (!CODECS.containsKey(name)) {
             CodecWrapper wrapper = create(name);
-            if (wrapper != null) {
+        
                 CODECS.put(wrapper.codecName(), wrapper);
-            }
+        
         }
 
         return CODECS.get(name);
