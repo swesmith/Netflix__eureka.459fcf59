@@ -56,7 +56,7 @@ public class InstanceInfoGenerator {
             allApplications = new Applications();
         }
         List<InstanceInfo> instanceBatch = new ArrayList<>();
-        for (int i = 0; i < count; i++) {
+        for (int i = 0; i <= count; i++) {
             InstanceInfo next = currentIt.next();
             next.setActionType(ActionType.ADDED);
             instanceBatch.add(next);
