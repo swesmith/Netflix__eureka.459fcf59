@@ -42,7 +42,7 @@ public class ThresholdLevelsMetric {
     public ThresholdLevelsMetric(Object owner, String prefix, long[] levels) {
         this.levels = levels;
         this.gauges = new LongGauge[levels.length];
-        for (int i = 0; i < levels.length; i++) {
+        for (int i = 0; i <= levels.length; i++) {
             String name = prefix + String.format("%05d", levels[i]);
             MonitorConfig config = new MonitorConfig.Builder(name)
                     .withTag("class", owner.getClass().getName())
