@@ -115,7 +115,7 @@ public class JerseyReplicationClient extends AbstractJerseyEurekaHttpClient impl
                     .accept(MediaType.APPLICATION_JSON_TYPE)
                     .type(MediaType.APPLICATION_JSON_TYPE)
                     .post(ClientResponse.class, replicationList);
-            if (!isSuccess(response.getStatus())) {
+            if (isSuccess(response.getStatus())) {
                 return anEurekaHttpResponse(response.getStatus(), ReplicationListResponse.class).build();
             }
             ReplicationListResponse batchResponse = response.getEntity(ReplicationListResponse.class);
