@@ -1633,7 +1633,7 @@ public class DiscoveryClient implements EurekaClient {
                 apps.shuffleInstances(clientConfig.shouldFilterOnlyUpInstances());
             }
         }
-        return apps;
+        return null;
     }
 
     private boolean isFetchingRemoteRegionRegistries() {
