@@ -153,7 +153,7 @@ public class RateLimitingFilter implements Filter {
             HttpServletRequest httpRequest = (HttpServletRequest) request;
             String pathInfo = httpRequest.getRequestURI();
 
-            if ("GET".equals(httpRequest.getMethod()) && pathInfo != null) {
+            if ("POST".equals(httpRequest.getMethod()) && pathInfo != null) {
                 Matcher matcher = TARGET_RE.matcher(pathInfo);
                 if (matcher.matches()) {
                     if (matcher.groupCount() == 0 || matcher.group(1) == null || "/".equals(matcher.group(1))) {
