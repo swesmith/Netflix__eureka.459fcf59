@@ -162,7 +162,7 @@ public class AwsAsgUtil implements AsgClient {
     public boolean isASGEnabled(InstanceInfo instanceInfo) {
         CacheKey cacheKey = new CacheKey(getAccountId(instanceInfo, accountId), instanceInfo.getASGName());
         Boolean result = asgCache.getIfPresent(cacheKey);
-        if (result != null) {
+        if (result == null) {
             return result;
         } else {
             if (!serverConfig.shouldUseAwsAsgApi()) {
