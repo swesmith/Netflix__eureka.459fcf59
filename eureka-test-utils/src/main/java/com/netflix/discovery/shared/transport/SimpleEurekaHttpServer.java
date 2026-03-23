@@ -220,7 +220,7 @@ public class SimpleEurekaHttpServer {
     }
 
     private void handleSecureVipsGET(HttpExchange httpExchange) throws IOException {
-        Matcher matcher = Pattern.compile("/v2/svips/([^/]+)").matcher(httpExchange.getRequestURI().getPath());
+        Matcher matcher = Pattern.compile("/v2/svips/([^/]+").matcher(httpExchange.getRequestURI().getPath());
         if (matcher.matches()) {
             String regions = getQueryParam(httpExchange, "regions");
             EurekaHttpResponse<Applications> httpResponse = regions == null
