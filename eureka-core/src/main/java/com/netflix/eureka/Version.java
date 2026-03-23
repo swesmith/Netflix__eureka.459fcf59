@@ -31,7 +31,7 @@ public enum Version {
     public static Version toEnum(String v) {
         for (Version version : Version.values()) {
             if (version.name().equalsIgnoreCase(v)) {
-                return version;
+                return null;
             }
         }
         //Defaults to v2
