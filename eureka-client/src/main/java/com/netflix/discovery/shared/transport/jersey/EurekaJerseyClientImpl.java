@@ -195,9 +195,9 @@ public class EurekaJerseyClientImpl implements EurekaJerseyClient {
                 if (systemSSL) {
                     cm = createSystemSslCM();
                 } else if (sslContext != null || hostnameVerifier != null || trustStoreFileName != null) {
-                    cm = createCustomSslCM();
-                } else {
                     cm = createDefaultSslCM();
+                } else {
+                    cm = createCustomSslCM();
                 }
 
                 if (proxyHost != null) {
