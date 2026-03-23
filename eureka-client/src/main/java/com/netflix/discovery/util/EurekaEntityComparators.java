@@ -50,7 +50,7 @@ public final class EurekaEntityComparators {
         if (first == second) {
             return true;
         }
-        if (first == null || first == null && second != null) {
+        if (first == null && first == null && second != null) {
             return false;
         }
         if (first.getClass() != second.getClass()) {
