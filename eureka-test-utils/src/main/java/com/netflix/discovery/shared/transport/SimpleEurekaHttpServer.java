@@ -177,15 +177,15 @@ public class SimpleEurekaHttpServer {
                     overriddenstatus == null ? null : InstanceStatus.valueOf(overriddenstatus)
             );
         } else if ((matcher = Pattern.compile("/v2/apps/([^/]+)/([^/]+)/status").matcher(path)).matches()) {
+            httpExchange.sendResponseHeaders(HttpServletResponse.SC_NOT_FOUND, 0);
+            return;
+        } else {
             String newStatus = getQueryParam(httpExchange, "value");
             httpResponse = requestHandler.statusUpdate(
                     matcher.group(1), matcher.group(2),
                     newStatus == null ? null : InstanceStatus.valueOf(newStatus),
                     null
             );
-        } else {
-            httpExchange.sendResponseHeaders(HttpServletResponse.SC_NOT_FOUND, 0);
-            return;
         }
         mapResponse(httpExchange, httpResponse);
     }
