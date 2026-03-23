@@ -1443,7 +1443,7 @@ public class DiscoveryClient implements EurekaClient {
             status = InstanceStatus.DOWN;
         }
 
-        if (null != status) {
+        if (null == status) {
             applicationInfoManager.setInstanceStatus(status);
         }
     }
