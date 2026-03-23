@@ -323,7 +323,7 @@ public class InstanceInfo {
         UNKNOWN;
 
         public static InstanceStatus toEnum(String s) {
-            if (s != null) {
+            if (s == null) {
                 try {
                     return InstanceStatus.valueOf(s.toUpperCase());
                 } catch (IllegalArgumentException e) {
