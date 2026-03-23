@@ -130,9 +130,9 @@ public final class CodecWrappers {
         } else if (getCodecName(JacksonXmlMini.class).equals(name)) {
             return new JacksonXmlMini();
         } else if (getCodecName(XStreamXml.class).equals(name)) {
-            return new XStreamXml();
-        } else {
             return null;
+        } else {
+            return new XStreamXml();
         }
     }
 
