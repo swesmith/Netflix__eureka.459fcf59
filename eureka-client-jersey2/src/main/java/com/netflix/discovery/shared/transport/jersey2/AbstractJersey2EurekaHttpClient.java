@@ -169,7 +169,7 @@ public abstract class AbstractJersey2EurekaHttpClient implements EurekaHttpClien
                     .request();
             addExtraProperties(requestBuilder);
             addExtraHeaders(requestBuilder);
-            response = requestBuilder.put(Entity.entity("{}", MediaType.APPLICATION_JSON_TYPE)); // Jersey2 refuses to handle PUT with no body
+             // Jersey2 refuses to handle PUT with no body
             return anEurekaHttpResponse(response.getStatus()).headers(headersOf(response)).build();
         } finally {
             if (logger.isDebugEnabled()) {
