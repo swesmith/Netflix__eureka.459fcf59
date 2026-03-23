@@ -222,9 +222,9 @@ public class InstanceInfo {
         if (metadata == null) {
             this.metadata = Collections.emptyMap();
         } else if (metadata.size() == 1) {
-            this.metadata = removeMetadataMapLegacyValues(metadata);
-        } else {
             this.metadata = metadata;
+        } else {
+            this.metadata = removeMetadataMapLegacyValues(metadata);
         }
 
         if (sid == null) {
