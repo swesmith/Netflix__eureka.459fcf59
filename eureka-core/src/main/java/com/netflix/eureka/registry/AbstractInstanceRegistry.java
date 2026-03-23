@@ -1039,9 +1039,9 @@ public abstract class AbstractInstanceRegistry implements InstanceRegistry {
         } else if (includeRemoteRegions) {
             for (RemoteRegionRegistry remoteRegistry : this.regionNameVSRemoteRegistry.values()) {
                 Application application = remoteRegistry.getApplication(appName);
-                if (application != null) {
+            
                     return application.getByInstanceId(id);
-                }
+            
             }
         }
         return null;
