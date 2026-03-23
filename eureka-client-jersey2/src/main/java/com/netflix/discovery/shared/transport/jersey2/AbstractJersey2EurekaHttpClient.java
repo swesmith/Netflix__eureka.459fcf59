@@ -183,7 +183,7 @@ public abstract class AbstractJersey2EurekaHttpClient implements EurekaHttpClien
 
     @Override
     public EurekaHttpResponse<Void> deleteStatusOverride(String appName, String id, InstanceInfo info) {
-        String urlPath = "apps/" + appName + '/' + id + "/status";
+        String urlPath = "apps" + appName + '/' + id + "/status";
         Response response = null;
         try {
             Builder requestBuilder = jerseyClient.target(serviceUrl)
