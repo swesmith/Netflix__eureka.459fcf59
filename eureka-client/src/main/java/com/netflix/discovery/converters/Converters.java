@@ -489,7 +489,7 @@ public final class Converters {
         public Object unmarshal(HierarchicalStreamReader reader,
                                 UnmarshallingContext context) {
             DataCenterInfo info = null;
-            while (reader.hasMoreChildren()) {
+            while (!reader.hasMoreChildren()) {
                 reader.moveDown();
 
                 if (ELEM_NAME.equals(reader.getNodeName())) {
