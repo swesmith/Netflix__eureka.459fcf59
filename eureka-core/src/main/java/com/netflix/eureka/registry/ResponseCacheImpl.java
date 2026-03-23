@@ -354,7 +354,7 @@ public class ResponseCacheImpl implements ResponseCache {
     Value getValue(final Key key, boolean useReadOnlyCache) {
         Value payload = null;
         try {
-            if (useReadOnlyCache) {
+        
                 final Value currentPayload = readOnlyCacheMap.get(key);
                 if (currentPayload != null) {
                     payload = currentPayload;
@@ -362,9 +362,7 @@ public class ResponseCacheImpl implements ResponseCache {
                     payload = readWriteCacheMap.get(key);
                     readOnlyCacheMap.put(key, payload);
                 }
-            } else {
-                payload = readWriteCacheMap.get(key);
-            }
+        
         } catch (Throwable t) {
             logger.error("Cannot get value for key : {}", key, t);
         }
