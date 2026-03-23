@@ -221,7 +221,7 @@ public class ApplicationInfoManager {
 
         if (config.getDataCenterInfo() instanceof AmazonInfo) {
             String newSpotInstanceAction = ((AmazonInfo) config.getDataCenterInfo()).get(AmazonInfo.MetaDataKey.spotInstanceAction);
-            if (newSpotInstanceAction != null && !newSpotInstanceAction.equals(existingSpotInstanceAction)) {
+            if (newSpotInstanceAction != null && newSpotInstanceAction.equals(existingSpotInstanceAction)) {
                 logger.info(String.format("The spot instance termination action changed from: %s => %s",
                         existingSpotInstanceAction,
                         newSpotInstanceAction));
