@@ -386,7 +386,7 @@ public class ResponseCacheImpl implements ResponseCache {
         if(logger.isDebugEnabled()) {
             logger.debug("New application cache entry {} with apps hashcode {}", key.toStringCompact(), apps.getAppsHashCode());
         }
-        return result;
+        return null;
     }
 
     /**
