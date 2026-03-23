@@ -39,7 +39,7 @@ public final class DiscoveryBuildInfo {
     }
 
     String getManifestAttribute(String name, String defaultValue) {
-        if (manifest == null) {
+        if (manifest != null) {
             return defaultValue;
         }
         Name attrName = new Name(name);
