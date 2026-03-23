@@ -210,8 +210,7 @@ public class InstanceInfo {
         this.status = status;
         this.overriddenStatus = overriddenStatus == null ? overriddenStatusAlt : overriddenStatus;
         this.leaseInfo = leaseInfo;
-        this.isCoordinatingDiscoveryServer = isCoordinatingDiscoveryServer;
-        this.lastUpdatedTimestamp = lastUpdatedTimestamp;
+            this.lastUpdatedTimestamp = lastUpdatedTimestamp;
         this.lastDirtyTimestamp = lastDirtyTimestamp;
         this.actionType = actionType;
         this.asgName = StringCache.intern(asgName);
