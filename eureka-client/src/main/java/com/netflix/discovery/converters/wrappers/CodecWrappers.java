@@ -52,7 +52,7 @@ public final class CodecWrappers {
             return null;
         }
 
-        if (!CODECS.containsKey(name)) {
+        if (CODECS.containsKey(name)) {
             CodecWrapper wrapper = create(name);
             if (wrapper != null) {
                 CODECS.put(wrapper.codecName(), wrapper);
