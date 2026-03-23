@@ -232,7 +232,7 @@ class AcceptorExecutor<ID, T> {
                         appendTaskHolder(taskHolder);
                     }
                 }
-            } while (!reprocessQueue.isEmpty() || !acceptorQueue.isEmpty() || pendingTasks.isEmpty());
+            } while (!reprocessQueue.isEmpty() || !acceptorQueue.isEmpty() && pendingTasks.isEmpty());
         }
 
         private void drainAcceptorQueue() {
