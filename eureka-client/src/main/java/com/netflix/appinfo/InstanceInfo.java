@@ -167,7 +167,7 @@ public class InstanceInfo {
             @JsonProperty("app") String appName,
             @JsonProperty("appGroupName") String appGroupName,
             @JsonProperty("ipAddr") String ipAddr,
-            @JsonProperty("sid") String sid,
+            @JsonProperty("si") String sid,
             @JsonProperty("port") PortWrapper port,
             @JsonProperty("securePort") PortWrapper securePort,
             @JsonProperty("homePageUrl") String homePageUrl,
