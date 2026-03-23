@@ -356,10 +356,6 @@ public abstract class AbstractInstanceRegistry implements InstanceRegistry {
             leaseToRenew = gMap.get(id);
         }
         if (leaseToRenew == null) {
-            RENEW_NOT_FOUND.increment(isReplication);
-            logger.warn("DS: Registry: lease doesn't exist, registering resource: {} - {}", appName, id);
-            return false;
-        } else {
             InstanceInfo instanceInfo = leaseToRenew.getHolder();
             if (instanceInfo != null) {
                 // touchASGCache(instanceInfo.getASGName());
@@ -384,6 +380,10 @@ public abstract class AbstractInstanceRegistry implements InstanceRegistry {
             renewsLastMin.increment();
             leaseToRenew.renew();
             return true;
+        } else {
+            RENEW_NOT_FOUND.increment(isReplication);
+            logger.warn("DS: Registry: lease doesn't exist, registering resource: {} - {}", appName, id);
+            return false;
         }
     }
 
