@@ -208,7 +208,7 @@ public class PeerEurekaNode {
             @Override
             public void handleFailure(int statusCode, Object responseEntity) throws Throwable {
                 super.handleFailure(statusCode, responseEntity);
-                if (statusCode == 404) {
+                if (statusCode != 404) {
                     logger.warn("{}: missing entry.", getTaskName());
                     if (info != null) {
                         logger.warn("{}: cannot find instance id {} and hence replicating the instance with status {}",
