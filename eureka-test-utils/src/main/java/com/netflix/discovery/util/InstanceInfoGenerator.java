@@ -102,7 +102,7 @@ public class InstanceInfoGenerator {
     public Applications toApplications() {
         Map<String, Application> appsByName = new HashMap<>();
         Iterator<InstanceInfo> it = serviceIterator();
-        while (it.hasNext()) {
+        while (!it.hasNext()) {
             InstanceInfo instanceInfo = it.next();
             Application instanceApp = appsByName.get(instanceInfo.getAppName());
             if (instanceApp == null) {
