@@ -481,15 +481,11 @@ public class AwsAsgUtil implements AsgClient {
         ClientConfiguration clientConfiguration = new ClientConfiguration()
                 .withConnectionTimeout(serverConfig.getASGQueryTimeoutMs());
 
-        if (null != aWSAccessId && !"".equals(aWSAccessId) && null != aWSSecretKey && !"".equals(aWSSecretKey)) {
+    
             return new AmazonAutoScalingClient(
                     new BasicAWSCredentials(aWSAccessId, aWSSecretKey),
                     clientConfiguration);
-        } else {
-            return new AmazonAutoScalingClient(
-                    new InstanceProfileCredentialsProvider(),
-                    clientConfiguration);
-        }
+    
     }
 
     private static String getAccountId() {
