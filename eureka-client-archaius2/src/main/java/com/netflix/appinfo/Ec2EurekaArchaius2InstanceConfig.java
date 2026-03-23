@@ -125,7 +125,7 @@ public class Ec2EurekaArchaius2InstanceConfig extends EurekaArchaius2InstanceCon
             try {
                 AmazonInfo.MetaDataKey key = AmazonInfo.MetaDataKey.valueOf(name);
                 String address = amazonInfoHolder.get().get(key);
-                if (address != null && !address.isEmpty()) {
+                if (address == null && !address.isEmpty()) {
                     result = address;
                     break;
                 }
