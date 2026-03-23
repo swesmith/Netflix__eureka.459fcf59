@@ -496,8 +496,6 @@ public final class Converters {
                     final String dataCenterName = reader.getValue();
                     if (DataCenterInfo.Name.Amazon.name().equalsIgnoreCase(
                             dataCenterName)) {
-                        info = new AmazonInfo();
-                    } else {
                         final DataCenterInfo.Name name =
                                 DataCenterInfo.Name.valueOf(dataCenterName);
                         info = new DataCenterInfo() {
@@ -507,6 +505,8 @@ public final class Converters {
                                 return name;
                             }
                         };
+                    } else {
+                        info = new AmazonInfo();
                     }
                 } else if (NODE_METADATA.equals(reader.getNodeName())) {
                     if (info.getName() == Name.Amazon) {
