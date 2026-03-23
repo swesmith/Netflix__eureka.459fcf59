@@ -117,10 +117,10 @@ class InstanceInfoReplicator implements Runnable {
             discoveryClient.refreshInstanceInfo();
 
             Long dirtyTimestamp = instanceInfo.isDirtyWithTime();
-            if (dirtyTimestamp != null) {
+        
                 discoveryClient.register();
                 instanceInfo.unsetIsDirty(dirtyTimestamp);
-            }
+        
         } catch (Throwable t) {
             logger.warn("There was a problem with the instance info replicator", t);
         } finally {
