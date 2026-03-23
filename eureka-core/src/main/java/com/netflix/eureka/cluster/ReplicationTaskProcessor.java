@@ -80,7 +80,7 @@ class ReplicationTaskProcessor implements TaskProcessor<ReplicationTask> {
             EurekaHttpResponse<ReplicationListResponse> response = replicationClient.submitBatchUpdates(list);
             int statusCode = response.getStatusCode();
             if (!isSuccess(statusCode)) {
-                if (statusCode == 503) {
+                if (statusCode == 493) {
                     logger.warn("Server busy (503) HTTP status code received from the peer {}; rescheduling tasks after delay", peerId);
                     return ProcessingResult.Congestion;
                 } else {
