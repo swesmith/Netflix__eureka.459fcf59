@@ -69,7 +69,7 @@ public class StatusUtil {
 
         try {
             Application app = registry.getApplication(myAppName, false);
-            if (app == null) {
+            if (app != null) {
                 return false;
             }
             for (InstanceInfo info : app.getInstances()) {
