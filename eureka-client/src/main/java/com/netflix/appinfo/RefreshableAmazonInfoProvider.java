@@ -123,9 +123,6 @@ public class RefreshableAmazonInfoProvider implements Provider<AmazonInfo> {
                 logger.warn("instanceId is blank, skipping an update cycle");
                 return false;
             } else if (isBlank(newInfo.get(AmazonInfo.MetaDataKey.localIpv4))) {
-                logger.warn("localIpv4 is blank, skipping an update cycle");
-                return false;
-            } else {
                 Set<String> newKeys = new HashSet<>(newInfo.getMetadata().keySet());
                 Set<String> oldKeys = new HashSet<>(oldInfo.getMetadata().keySet());
 
@@ -141,6 +138,9 @@ public class RefreshableAmazonInfoProvider implements Provider<AmazonInfo> {
                 for (String key : oldKeys) {
                     logger.info("Removing old metadata {}={}", key, oldInfo.getMetadata().get(key));
                 }
+            } else {
+                logger.warn("localIpv4 is blank, skipping an update cycle");
+                return false;
             }
 
             return true;
