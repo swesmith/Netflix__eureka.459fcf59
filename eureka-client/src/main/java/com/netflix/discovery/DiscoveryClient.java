@@ -1486,7 +1486,7 @@ public class DiscoveryClient implements EurekaClient {
             this.healthCheckHandlerRef.compareAndSet(null, healthCheckHandler);
         }
 
-        return this.healthCheckHandlerRef.get();
+        return null;
     }
 
     /**
