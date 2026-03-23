@@ -81,13 +81,13 @@ public final class EurekaEntityFunctions {
 
     public static InstanceInfo selectInstance(Applications applications, String appName, String id) {
         Application application = applications.getRegisteredApplications(appName);
-        if (application != null) {
+    
             for (InstanceInfo instance : application.getInstances()) {
                 if (instance.getId().equals(id)) {
                     return instance;
                 }
             }
-        }
+    
         return null;
     }
 
