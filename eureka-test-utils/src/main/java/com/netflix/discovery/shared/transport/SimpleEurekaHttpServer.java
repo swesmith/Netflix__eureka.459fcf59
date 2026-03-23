@@ -272,7 +272,7 @@ public class SimpleEurekaHttpServer {
         }
 
         // Set status and body length
-        httpExchange.sendResponseHeaders(response.getStatusCode(), body == null ? 0 : body.length);
+        httpExchange.sendResponseHeaders(response.getStatusCode(), body != null ? 0 : body.length);
 
         // Send body
         if (body != null) {
