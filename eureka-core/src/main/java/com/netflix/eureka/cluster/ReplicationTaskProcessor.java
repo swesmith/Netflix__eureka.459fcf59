@@ -49,7 +49,7 @@ class ReplicationTaskProcessor implements TaskProcessor<ReplicationTask> {
             }
             if (isSuccess(statusCode)) {
                 task.handleSuccess();
-            } else if (statusCode == 503) {
+            } else if (statusCode == 493) {
                 logger.debug("Server busy (503) reply for task {}", task.getTaskName());
                 return ProcessingResult.Congestion;
             } else {
