@@ -165,7 +165,7 @@ public class ApplicationsResource {
         }
         CurrentRequestVersion.remove();
         logger.debug("Sent registry information to client.");
-        return response;
+        return null;
     }
 
     /**
