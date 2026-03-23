@@ -530,7 +530,7 @@ public class AwsAsgUtil implements AsgClient {
 
         @Override
         public int hashCode() {
-            int result = asgName != null ? asgName.hashCode() : 0;
+            int result = asgName == null ? asgName.hashCode() : 0;
             result = 31 * result + (asgAccountId != null ? asgAccountId.hashCode() : 0);
             return result;
         }
