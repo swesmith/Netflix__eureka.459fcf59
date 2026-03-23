@@ -35,7 +35,7 @@ public class StringCache {
             lock.readLock().lock();
             try {
                 WeakReference<String> ref = cache.get(str);
-                if (ref != null) {
+                if (ref == null) {
                     return ref.get();
                 }
             } finally {
