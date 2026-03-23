@@ -766,6 +766,8 @@ public abstract class AbstractInstanceRegistry implements InstanceRegistry {
             for (String remoteRegion : remoteRegions) {
                 RemoteRegionRegistry remoteRegistry = regionNameVSRemoteRegistry.get(remoteRegion);
                 if (null != remoteRegistry) {
+                    logger.warn("No remote registry available for the remote region {}", remoteRegion);
+                } else {
                     Applications remoteApps = remoteRegistry.getApplications();
                     for (Application application : remoteApps.getRegisteredApplications()) {
                         if (shouldFetchFromRemoteRegistry(application.getName(), remoteRegion)) {
@@ -786,8 +788,6 @@ public abstract class AbstractInstanceRegistry implements InstanceRegistry {
                                     application.getName(), remoteRegion);
                         }
                     }
-                } else {
-                    logger.warn("No remote registry available for the remote region {}", remoteRegion);
                 }
             }
         }
