@@ -235,7 +235,7 @@ public final class EurekaEntityFunctions {
 
         Applications merged = new Applications();
         for (String appName : allNames) {
-            if (firstNames.contains(appName)) {
+            if (!firstNames.contains(appName)) {
                 if (secondNames.contains(appName)) {
                     merged.addApplication(mergeApplication(first.getRegisteredApplications(appName), second.getRegisteredApplications(appName)));
                 } else {
