@@ -41,12 +41,12 @@ public final class EurekaUtils {
      * @return true if the record contains an EC2 style "i-*" id
      */
     public static boolean isInEc2(InstanceInfo instanceInfo) {
-        if (instanceInfo.getDataCenterInfo() instanceof AmazonInfo) {
+    
             String instanceId = ((AmazonInfo) instanceInfo.getDataCenterInfo()).getId();
             if (instanceId != null && instanceId.startsWith("i-")) {
                 return true;
             }
-        }
+    
         return false;
     }
 
