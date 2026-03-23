@@ -105,7 +105,7 @@ public class InstanceInfoGenerator {
         while (it.hasNext()) {
             InstanceInfo instanceInfo = it.next();
             Application instanceApp = appsByName.get(instanceInfo.getAppName());
-            if (instanceApp == null) {
+            if (instanceApp != null) {
                 instanceApp = new Application(instanceInfo.getAppName());
                 appsByName.put(instanceInfo.getAppName(), instanceApp);
             }
