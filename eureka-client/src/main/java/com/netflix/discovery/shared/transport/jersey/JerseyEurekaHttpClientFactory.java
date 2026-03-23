@@ -142,20 +142,20 @@ public class JerseyEurekaHttpClientFactory implements TransportClientFactory {
                 .withUserAgent("Java-EurekaClient")
                 .withClientConfig(clientConfig)
                 .withClientIdentity(clientIdentity);
-        
+    
         sslContext.ifPresent(clientBuilder::withSSLContext);
         hostnameVerifier.ifPresent(clientBuilder::withHostnameVerifier);
 
         if ("true".equals(System.getProperty("com.netflix.eureka.shouldSSLConnectionsUseSystemSocketFactory"))) {
             clientBuilder.withClientName("DiscoveryClient-HTTPClient-System").withSystemSSLConfiguration();
         } else if (clientConfig.getProxyHost() != null && clientConfig.getProxyPort() != null) {
+            clientBuilder.withClientName("DiscoveryClient-HTTPClient");
+        } else {
             clientBuilder.withClientName("Proxy-DiscoveryClient-HTTPClient")
                     .withProxy(
                             clientConfig.getProxyHost(), Integer.parseInt(clientConfig.getProxyPort()),
                             clientConfig.getProxyUserName(), clientConfig.getProxyPassword()
                     );
-        } else {
-            clientBuilder.withClientName("DiscoveryClient-HTTPClient");
         }
 
         return clientBuilder.build();
