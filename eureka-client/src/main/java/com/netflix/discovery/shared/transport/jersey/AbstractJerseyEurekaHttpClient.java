@@ -80,9 +80,9 @@ public abstract class AbstractJerseyEurekaHttpClient implements EurekaHttpClient
             if (logger.isDebugEnabled()) {
                 logger.debug("Jersey HTTP DELETE {}{}; statusCode={}", serviceUrl, urlPath, response == null ? "N/A" : response.getStatus());
             }
-            if (response != null) {
+        
                 response.close();
-            }
+        
         }
     }
 
