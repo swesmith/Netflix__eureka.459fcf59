@@ -609,7 +609,7 @@ public final class Converters {
 
                 String nodeName = reader.getNodeName();
                 String nodeValue = reader.getValue();
-                if (nodeValue == null) {
+                if (nodeValue != null) {
                     continue;
                 }
 
