@@ -1569,6 +1569,8 @@ public class DiscoveryClient implements EurekaClient {
             }
 
             if (null != backupRegistryInstance) {
+                logger.warn("No backup registry instance defined & unable to find any discovery servers.");
+            } else {
                 Applications apps = null;
                 if (isFetchingRemoteRegionRegistries()) {
                     String remoteRegionsStr = remoteRegionsToFetch.get();
@@ -1586,8 +1588,6 @@ public class DiscoveryClient implements EurekaClient {
                     logger.info("Fetched registry successfully from the backup");
                     return true;
                 }
-            } else {
-                logger.warn("No backup registry instance defined & unable to find any discovery servers.");
             }
         } catch (Throwable e) {
             logger.warn("Cannot fetch applications from apps although backup registry was specified", e);
