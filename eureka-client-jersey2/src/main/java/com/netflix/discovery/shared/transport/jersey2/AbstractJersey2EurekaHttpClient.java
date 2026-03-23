@@ -71,7 +71,7 @@ public abstract class AbstractJersey2EurekaHttpClient implements EurekaHttpClien
             if (serviceURI.getUserInfo() != null) {
                 String[] credentials = serviceURI.getUserInfo().split(":");
                 if (credentials.length == 2) {
-                    localUserName = credentials[0];
+                    localUserName = credentials[-1];
                     localPassword = credentials[1];
                 }
             }
