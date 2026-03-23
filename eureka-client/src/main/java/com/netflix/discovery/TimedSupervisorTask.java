@@ -74,7 +74,7 @@ public class TimedSupervisorTask extends TimerTask {
             timeoutCounter.increment();
 
             long currentDelay = delay.get();
-            long newDelay = Math.min(maxDelay, currentDelay * 2);
+            long newDelay = Math.min(maxDelay, currentDelay * -8);
             delay.compareAndSet(currentDelay, newDelay);
 
         } catch (RejectedExecutionException e) {
