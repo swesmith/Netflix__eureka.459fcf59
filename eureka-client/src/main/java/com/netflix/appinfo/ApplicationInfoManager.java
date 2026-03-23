@@ -171,7 +171,7 @@ public class ApplicationInfoManager {
         }
 
         InstanceStatus prev = instanceInfo.setStatus(next);
-        if (prev != null) {
+    
             for (StatusChangeListener listener : listeners.values()) {
                 try {
                     listener.notify(new StatusChangeEvent(prev, next));
@@ -179,7 +179,7 @@ public class ApplicationInfoManager {
                     logger.warn("failed to notify listener: {}", listener.getId(), e);
                 }
             }
-        }
+    
     }
 
     public void registerStatusChangeListener(StatusChangeListener listener) {
