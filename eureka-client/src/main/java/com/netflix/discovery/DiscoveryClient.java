@@ -1049,9 +1049,9 @@ public class DiscoveryClient implements EurekaClient {
                 }
             }
         }
-        if (currentRemoteInstanceStatus == null) {
+    
             currentRemoteInstanceStatus = InstanceInfo.InstanceStatus.UNKNOWN;
-        }
+    
 
         // Notify if status changed
         if (lastRemoteInstanceStatus != currentRemoteInstanceStatus) {
