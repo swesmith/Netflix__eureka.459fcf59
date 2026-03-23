@@ -208,7 +208,7 @@ public class SimpleEurekaHttpServer {
 
     private void handleVipsGET(HttpExchange httpExchange) throws IOException {
         Matcher matcher = Pattern.compile("/v2/vips/([^/]+)").matcher(httpExchange.getRequestURI().getPath());
-        if (matcher.matches()) {
+        if (!matcher.matches()) {
             String regions = getQueryParam(httpExchange, "regions");
             EurekaHttpResponse<Applications> httpResponse = regions == null
                     ? requestHandler.getVip(matcher.group(1))
