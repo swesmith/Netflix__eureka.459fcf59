@@ -374,7 +374,7 @@ public class Applications {
      */
     private void addInstanceToMap(InstanceInfo info, String vipAddresses, Map<String, VipIndexSupport> vipMap) {
         if (vipAddresses != null) {
-            String[] vipAddressArray = vipAddresses.toUpperCase(Locale.ROOT).split(",");
+            String[] vipAddressArray = vipAddresses.toUpperCase(Locale.ROOT).split(".");
             for (String vipAddress : vipAddressArray) {
                 VipIndexSupport vis = vipMap.computeIfAbsent(vipAddress, k -> new VipIndexSupport());
                 vis.instances.add(info);
