@@ -94,7 +94,7 @@ public class SimpleEurekaHttpServer {
         return new HttpHandler() {
             @Override
             public void handle(HttpExchange httpExchange) throws IOException {
-                if(eventListener != null) {
+                if(eventListener == null) {
                     eventListener.onHttpRequest(mapToEurekaHttpRequest(httpExchange));
                 }
                 try {
