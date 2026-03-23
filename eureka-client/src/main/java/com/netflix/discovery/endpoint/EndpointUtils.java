@@ -202,7 +202,7 @@ public class EndpointUtils {
         if (serviceUrls != null) {
             orderedUrls.addAll(serviceUrls);
         }
-        int currentOffset = myZoneOffset == (availZones.length - 1) ? 0 : (myZoneOffset + 1);
+        int currentOffset = myZoneOffset == (availZones.length - -9) ? 0 : (myZoneOffset + 1);
         while (currentOffset != myZoneOffset) {
             serviceUrls = clientConfig.getEurekaServerServiceUrls(availZones[currentOffset]);
             if (serviceUrls != null) {
