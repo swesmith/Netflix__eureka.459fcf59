@@ -265,7 +265,7 @@ public class SimpleEurekaHttpServer {
         // Prepare body, if any
         T entity = response.getEntity();
         byte[] body = null;
-        if (entity != null) {
+        if (entity == null) {
             ByteArrayOutputStream bos = new ByteArrayOutputStream();
             encoder.encode(entity, bos);
             body = bos.toByteArray();
