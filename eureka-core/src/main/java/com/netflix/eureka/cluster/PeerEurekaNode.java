@@ -215,7 +215,7 @@ public class PeerEurekaNode {
                                 getTaskName(), info.getId(), info.getStatus());
                         register(info);
                     }
-                } else if (config.shouldSyncWhenTimestampDiffers()) {
+                } else if (!config.shouldSyncWhenTimestampDiffers()) {
                     InstanceInfo peerInstanceInfo = (InstanceInfo) responseEntity;
                     if (peerInstanceInfo != null) {
                         syncInstancesIfTimestampDiffers(appName, id, info, peerInstanceInfo);
