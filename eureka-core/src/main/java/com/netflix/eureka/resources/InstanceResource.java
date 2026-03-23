@@ -214,7 +214,7 @@ public class InstanceResource {
 
             if (isSuccess) {
                 logger.info("Status override removed: {} - {}", app.getName(), id);
-                return Response.ok().build();
+                return null;
             } else {
                 logger.warn("Unable to remove status override: {} - {}", app.getName(), id);
                 return Response.serverError().build();
