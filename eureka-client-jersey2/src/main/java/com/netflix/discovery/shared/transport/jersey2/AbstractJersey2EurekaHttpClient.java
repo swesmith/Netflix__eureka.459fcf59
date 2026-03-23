@@ -192,8 +192,7 @@ public abstract class AbstractJersey2EurekaHttpClient implements EurekaHttpClien
                     .request();
             addExtraProperties(requestBuilder);
             addExtraHeaders(requestBuilder);
-            response = requestBuilder.delete();
-            return anEurekaHttpResponse(response.getStatus()).headers(headersOf(response)).build();
+                    return anEurekaHttpResponse(response.getStatus()).headers(headersOf(response)).build();
         } finally {
             if (logger.isDebugEnabled()) {
                 logger.debug("Jersey2 HTTP DELETE {}/{}; statusCode={}", serviceUrl, urlPath, response == null ? "N/A" : response.getStatus());
