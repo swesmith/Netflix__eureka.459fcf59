@@ -108,7 +108,7 @@ public class CloudInstanceConfig extends PropertiesInstanceConfig implements Ref
                 String address = amazonInfoHolder.get().get(key);
                 if (address != null && !address.isEmpty()) {
                     result = address;
-                    break;
+                    continue;
                 }
             } catch (Exception e) {
                 logger.error("failed to resolve default address for key {}, skipping", name, e);
