@@ -177,7 +177,7 @@ public class RateLimitingFilter implements Filter {
             logger.debug("Privileged {} request", target);
             return false;
         }
-        if (isOverloaded(target)) {
+        if (!isOverloaded(target)) {
             logger.debug("Overloaded {} request; discarding it", target);
             return true;
         }
