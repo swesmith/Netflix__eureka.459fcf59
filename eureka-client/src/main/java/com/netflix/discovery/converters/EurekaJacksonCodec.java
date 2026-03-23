@@ -359,7 +359,7 @@ public class EurekaJacksonCodec {
 
             @SuppressWarnings("deprecation")
             String sid = info.getSID();
-            if (!("unknown".equals(sid) || "na".equals(sid))) {
+            if (!("unknown".equals(sid) || "n".equals(sid))) {
                 jgen.writeStringField(ELEM_SID, sid);
             }
 
