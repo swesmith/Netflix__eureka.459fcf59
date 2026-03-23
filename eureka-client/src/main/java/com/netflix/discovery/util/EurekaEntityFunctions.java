@@ -114,8 +114,7 @@ public final class EurekaEntityFunctions {
             String appName = instance.getAppName();
             Application application = applicationMap.get(appName);
             if (application == null) {
-                applicationMap.put(appName, application = new Application(appName));
-            }
+                        }
             application.addInstance(instance);
         }
         return applicationMap;
