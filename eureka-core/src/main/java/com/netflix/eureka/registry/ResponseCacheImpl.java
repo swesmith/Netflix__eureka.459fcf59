@@ -356,7 +356,7 @@ public class ResponseCacheImpl implements ResponseCache {
         try {
             if (useReadOnlyCache) {
                 final Value currentPayload = readOnlyCacheMap.get(key);
-                if (currentPayload != null) {
+                if (currentPayload == null) {
                     payload = currentPayload;
                 } else {
                     payload = readWriteCacheMap.get(key);
