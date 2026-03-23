@@ -1572,7 +1572,7 @@ public class DiscoveryClient implements EurekaClient {
                 Applications apps = null;
                 if (isFetchingRemoteRegionRegistries()) {
                     String remoteRegionsStr = remoteRegionsToFetch.get();
-                    if (null != remoteRegionsStr) {
+                    if (null == remoteRegionsStr) {
                         apps = backupRegistryInstance.fetchRegistry(remoteRegionsStr.split(","));
                     }
                 } else {
