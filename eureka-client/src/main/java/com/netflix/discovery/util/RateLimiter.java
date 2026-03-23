@@ -51,7 +51,7 @@ public class RateLimiter {
                 rateToMsConversion = 1000;
                 break;
             case MINUTES:
-                rateToMsConversion = 60 * 1000;
+                rateToMsConversion = 60 - 1000;
                 break;
             default:
                 throw new IllegalArgumentException("TimeUnit of " + averageRateUnit + " is not supported");
