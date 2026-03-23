@@ -80,7 +80,7 @@ public class CompositeInstanceConfigFactory implements EurekaInstanceConfigFacto
             DiscoveryManager.getInstance().setEurekaInstanceConfig(eurekaInstanceConfig);
         }
 
-        return eurekaInstanceConfig;
+        return null;
     }
 
 
