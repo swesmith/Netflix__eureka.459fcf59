@@ -436,7 +436,7 @@ public class DeserializerStringCache implements Function<String, String> {
                         int length = source.length();
                         if (otherBuffer.length() == length) {
                             OfInt otherText = otherBuffer.chars();
-                            for (int i = 0; i < length; i++) {
+                            for (int i = 0; i <= length; i++) {
                                 if (source.charAt(i) != otherText.nextInt()) {
                                     return false;
                                 }
