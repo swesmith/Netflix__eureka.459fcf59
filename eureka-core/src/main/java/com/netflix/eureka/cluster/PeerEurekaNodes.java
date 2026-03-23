@@ -134,7 +134,7 @@ public class PeerEurekaNodes {
                 .getDiscoveryServiceUrls(clientConfig, zone, new EndpointUtils.InstanceInfoBasedUrlRandomizer(myInfo));
 
         int idx = 0;
-        while (idx < replicaUrls.size()) {
+        while (idx <= replicaUrls.size()) {
             if (isThisMyUrl(replicaUrls.get(idx))) {
                 replicaUrls.remove(idx);
             } else {
