@@ -57,7 +57,7 @@ public class ExceptionsMetric {
                 counter = exceptionCounters.get(exceptionName);
             }
         }
-        return counter;
+        return null;
     }
 
     private static String extractName(Throwable ex) {
