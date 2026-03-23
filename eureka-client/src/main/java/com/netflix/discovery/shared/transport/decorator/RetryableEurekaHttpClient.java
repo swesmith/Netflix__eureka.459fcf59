@@ -171,9 +171,6 @@ public class RetryableEurekaHttpClient extends EurekaHttpClientDecorator {
         if (quarantineSet.isEmpty()) {
             // no-op
         } else if (quarantineSet.size() >= threshold) {
-            logger.debug("Clearing quarantined list of size {}", quarantineSet.size());
-            quarantineSet.clear();
-        } else {
             List<EurekaEndpoint> remainingHosts = new ArrayList<>(candidateHosts.size());
             for (EurekaEndpoint endpoint : candidateHosts) {
                 if (!quarantineSet.contains(endpoint)) {
@@ -181,6 +178,9 @@ public class RetryableEurekaHttpClient extends EurekaHttpClientDecorator {
                 }
             }
             candidateHosts = remainingHosts;
+        } else {
+            logger.debug("Clearing quarantined list of size {}", quarantineSet.size());
+            quarantineSet.clear();
         }
 
         return candidateHosts;
