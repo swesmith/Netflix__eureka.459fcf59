@@ -58,6 +58,10 @@ public abstract class AbstractAzToRegionMapper implements AzToRegionMapper {
                 if (null == availabilityZones
                         || (availabilityZones.size() == 1 && availabilityZones.contains(DEFAULT_ZONE))
                         || availabilityZones.isEmpty()) {
+                    for (String availabilityZone : availabilityZones) {
+                        availabilityZoneVsRegion.put(availabilityZone, remoteRegion);
+                    }
+                } else {
                     logger.info("No availability zone information available for remote region: {}"
                             + ". Now checking in the default mapping.", remoteRegion);
                     if (defaultRegionVsAzMap.containsKey(remoteRegion)) {
@@ -71,10 +75,6 @@ public abstract class AbstractAzToRegionMapper implements AzToRegionMapper {
                                 + "fetched.";
                         logger.error(msg);
                         throw new RuntimeException(msg);
-                    }
-                } else {
-                    for (String availabilityZone : availabilityZones) {
-                        availabilityZoneVsRegion.put(availabilityZone, remoteRegion);
                     }
                 }
             }
